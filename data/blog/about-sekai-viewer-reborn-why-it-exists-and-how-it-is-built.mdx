@@ -1,0 +1,112 @@
+---
+title: 'About Sekai Viewer Reborn: Why It Exists, How It Is Built, and What Happens Next'
+date: '2026-12-11'
+tags: ['Sekai Viewer', 'Reborn', 'Update', 'FAQ']
+summary: Answers to the questions and concerns about the Reborn beta. The current site is staying, why AI is part of how it is built, and why a new site is needed.
+images: []
+layout: PostLayout
+canonicalUrl:
+authors: ['default']
+---
+
+Thank you to everyone who tried Sekai Viewer Reborn and told me what you think, including the parts that didn't land well. I've read all of it. A few questions keep coming up, so this post answers them in one place.
+
+First, what Reborn is right now: a beta preview. I released it to collect feedback and make it better, and it isn't finished.
+
+## Is the current Sekai Viewer going away?
+
+No. Reborn is a beta, and it won't replace the current site until people are actually happy with it. The current site keeps running, and keeps getting updates and maintenance, in the meantime.
+
+That's the same plan as the August post ([Looking Ahead](/blog/looking-ahead-sekai-viewer-reborn-and-migration-plan)): no retirement date, and the current site only goes away once Reborn covers what people really use it for. If that ever changes, I'll say so well ahead of time, here and on X.
+
+## Why AI?
+
+Because maintaining Sekai Viewer takes an enormous amount of time, and a lot of that work happens where you can't see it. The current site also has plenty of problems under the surface. AI cuts down the time all of this takes, and I hope it leads to a site that's easier to use and more stable.
+
+I think a lot of the feedback comes down to missing the handmade feel of the current site, and I understand that. It was built by hand in my spare time, and I'd love to build Reborn the same way. But I don't have that much spare time anymore. What AI gives me is efficiency: it lets me keep up with game updates in the time I have, and it lets me act on ideas for improving the site that would otherwise have stayed on a wish list.
+
+**Here's how much is going on behind the site.** The site you see is just the visible part. Behind it sits a whole set of infrastructure that has to keep running and keep pace with the game:
+
+- **Servers and operations.** The data services, asset storage, and the site itself run on servers that have to be deployed, monitored, backed up, and kept secure.
+- **Adapting to every game region.** Japan, Global, Taiwan, Korea, and China are run by different operators, each with its own data format and update schedule. Every one of them needs its own handling, and when the game changes, that handling has to change too.
+- **Keeping event tracking and asset updates stable.** New game data, images, music, and models have to be picked up automatically after every update, and event rankings have to be tracked while an event is running. When any of this breaks, the site shows outdated or missing content, so it has to be fixed fast.
+
+All of this needs looking after on top of the site itself, and it runs on the game's schedule, not mine. I look after almost all of it myself, with a few others chipping in code now and then. Their help is hugely appreciated, but the day-to-day load still lands on me. Hand-building a whole new site on top of that, while keeping the current one running, just isn't realistic.
+
+**Here's where AI is used**, so nobody has to guess:
+
+- **Page design and UI code.** The current Reborn design was made with AI help. I should have said that plainly in the announcement, instead of only after someone asked. The current site is built entirely on Material Design, which is starting to look dated, so I'm looking for a new look. The AI-assisted design is my starting point, not the destination.
+- **A person reviews the code.** Most AI-written code gets human review before it's merged, and it has to pass automated tests. Testing is much more thorough than the current site ever had, which means fewer things breaking.
+- **Infrastructure and operations.** AI also helped make the data and asset update code fail less often, and it helps with day-to-day operations.
+
+Plenty of people are sick of low-effort "vibecoded" sites, and that reaction makes sense. Hopefully this explains why I made this choice.
+
+Ideas for the design are welcome, and so is help from anyone who wants to contribute design skills. Taste matters more here than anything AI can produce.
+
+## Why build a new site at all?
+
+The current Sekai Viewer has been around for years, and it works. It's just getting harder and harder to keep up to date.
+
+**Some of the parts it's built from have stopped getting updates.** A site like this is assembled from lots of small pieces written by other developers, and those pieces age like anything else. Several that the current site uses haven't had a single new release since 2022. They aren't broken today. But when a browser changes or a security problem turns up, there's no update coming, and I'd have to patch it by hand.
+
+A few examples of what those pieces do on the current site:
+
+- Showing WebP images on older browsers. This runs on every page load.
+- The image slideshow and the password-strength bar on the account pages.
+- The visitor statistics.
+- The full-screen button in the Live2D viewer.
+- Processing game screenshots when you import your account.
+
+Other parts still get updates, but the site is stuck on versions several generations back. The library that handles moving between pages is two major versions behind, and the Material Design toolkit that gives the whole site its look is four. Catching up means touching nearly every page, which is about as much work as building a new site.
+
+That isn't just theory. It's one of the reasons user accounts and game account linking on the current site had to be paused: they depended on some of these pieces, and keeping them working got too hard. Screenshot import was paused for a related reason, plus a major game update that changed what it relied on.
+
+**It runs as one big page in your browser.** That was fine while the site was small, but as it grew, it got harder to speed up and harder to debug. It also has side effects you may have noticed. Share a card link and the preview just says "Sekai Viewer", with nothing about the card. Search engines see the same title on every page.
+
+Reborn is built differently. Here's what you can check yourself today:
+
+- **Link previews work.** Paste a Reborn card link into Discord or X and the preview shows that card's name, text, and artwork. On the current site, every link gets the same generic preview.
+- **Pages such as cards have their own titles**, so browsers, bookmarks, and search engines can tell them apart.
+- **Pages arrive with most of their content already in place**, instead of an empty shell your browser has to fill in.
+- **More testing**, as mentioned above.
+- **Faster on phones.** In my tests on a simulated mid-range phone, pages showed up in well under half the time they take on the current site, and they downloaded around ten times less data.
+
+On a computer, the gap is smaller. The Reborn home page is about as fast as the current site on a first visit, and that's not good enough. When you come back to the site, the current site is quick too, thanks to the way it caches files, and Reborn doesn't match that yet. Making Reborn clearly faster on first open, on every device, is my top priority right now.
+
+Reborn isn't meant to be a prettier skin on the same site. The point is to have something I can keep maintaining for years.
+
+## About the design
+
+The criticism is fair, and a lot of it is right on the mark:
+
+- It feels generic, like a standard wiki template, not like a fan-made site.
+- The colors are vibrant but plain, and the current site's Miku color is missing.
+- Rounded icons everywhere and a very "friendly" typeface add to a polished, corporate feel.
+- The current site felt handmade, with simple and distinctive choices, and put accessibility and ease of finding things first.
+
+I'm already working on it. The things that made Sekai Viewer feel like Sekai Viewer, the branded parts of the current site that Reborn left out, are coming back, starting with the Miku color. It's a beta, so now is the time to say what feels off. Specifics help more than general impressions: a screenshot of a page that feels wrong, or something from the current site you can't find.
+
+## About the translations
+
+The translations for the new interface were done with AI help from the English text, and not all of them have been checked by native speakers. They aren't perfect, and I won't pretend they are. If you speak one of these languages and spot a mistake, please fix it. Translation fixes go through the [sekai-i18n-reborn](https://github.com/Sekai-World/sekai-i18n-reborn) repository, or you can tell me on X or by email.
+
+## What's still missing from Reborn?
+
+Honestly, Reborn isn't as good as it should be yet in three areas:
+
+- **Page design.** It needs to look and feel better.
+- **Sekai Viewer's own character.** It should bring back more of the style people liked in the current site, and feel like a fan-made site, not a generic template.
+- **Game content browsing.** The content site has cards, music, characters, events and other game information, plus event tracking and some tools, but it's not as complete as it should be yet.
+
+User accounts, game account linking, and screenshot import are paused on the current site, and they're not coming back to Reborn any time soon. They rank below the three points above. I know that will disappoint some people. They're meant to return in some form eventually, but I'd rather say plainly that it'll take a while than promise a date I can't keep.
+
+Features move over one at a time, and the current site stays until the important ones are covered. Other plans, without dates, include a media lab for Live2D models and story reading, plus more tools. Those are goals, not a schedule.
+
+## How to help or give feedback
+
+- Tell [@SekaiViewer](https://x.com/SekaiViewer) on X what works, what doesn't, and what's missing.
+- Join the conversation in [GitHub Discussions](https://github.com/Sekai-World/sekai-viewer-reborn/discussions) for bugs, ideas, and design feedback.
+- Fix a translation: see above.
+- Designers and developers: write to dev@sekai.best.
+
+Thanks for the honest feedback, including the harsh parts. I'm reading all of it, and things will keep getting better.
