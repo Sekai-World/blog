@@ -5,7 +5,7 @@ const siteMetadata = {
   description: 'Sekai World Blog powered by Next.js and Tailwind.css',
   language: 'en-us',
   theme: 'system', // system, dark or light
-  siteUrl: 'https://sekai-world-blog.netlify.app',
+  siteUrl: 'https://blog.sekai.best',
   siteRepo: 'https://github.com/Sekai-World/blog',
   siteLogo: '/static/images/logo.png',
   image: '/static/images/avatar.png',
